@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>セブンナイツ リバース 相性表</title>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <style>
+    :root {
+      --page: #f7f3e8;
+      --panel: #ffffff;
+      --input: #fff7cc;
+      --select: #eaf4ff;
+      --text: #243040;
+      --muted: #667085;
+      --line: #d0d7de;
+      --shadow: 0 2px 8px rgba(38, 48, 64, .08);
+      --blue: #276bd7;
+      --purple: #7b4bd6;
+      --red: #d94a43;
+      --orange: #d97722;
+      --green: #2e9d58;
+      --gold: #c8942e;
+      --physical: #f4a3a3;
+      --magic: #9fc5f8;
+      --death: #c4b5fd;
+      --endurance: #e9c46a;
+      --mixed: #9bd7a8;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.45;
+    }
+    button, input, textarea { font: inherit; }
+    button { border: 0; cursor: pointer; }
+
+    .app { width: min(1360px, calc(100% - 24px)); margin: 0 auto; padding: 16px 0 36px; }
+    .topbar { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; margin-bottom: 10px; }
+    h1 { margin: 0; font-size: 26px; letter-spacing: 0; }
+    .subtitle { margin: 3px 0 0; color: var(--muted); font-size: 13px; font-weight: 700; }
+    .actions, .tabs, .mode-switch { display: flex; gap: 8px; flex-wrap: wrap; }
+    .top-actions { display: grid; gap: 8px; justify-items: end; }
+
+    .button, .tab-button, .mode-button, .mini-button {
+      min-height: 36px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      background: #f2f4f7;
+      color: var(--text);
+      border: 1px solid #cfd7e3;
+      font-weight: 900;
+    }
+    .button.add { background: #1f9d55; color: #fff; border-color: #157b3f; }
+    .button.save { background: #2563eb; color: #fff; border-color: #1d4ed8; }
+    .button.edit, .mini-button.edit { background: #526579; color: #fff; border-color: #405164; }
+    .button.danger, .mini-button.danger { background: #8f1d1d; color: #fff; border-color: #6f1515; }
+    .tab-button.active, .mode-button.active { background: #dbeafe; color: #1e3a8a; border-color: #93c5fd; }
+    .mini-button { min-height: 28px; padding: 4px 8px; font-size: 12px; }
+
+    .tabs { margin: 10px 0 12px; padding: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) 180px 150px;
+      gap: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+    }
+    .field { display: grid; gap: 5px; min-width: 0; }
+    label { color: #475467; font-size: 12px; font-weight: 900; }
+    input, textarea {
+      width: 100%;
+      min-height: 38px;
+      padding: 8px 10px;
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+      outline: none;
+    }
+    textarea { min-height: 68px; resize: vertical; background: #fff7cc; }
+    input:focus, textarea:focus { background: #fff0a8; border-color: #d6a300; box-shadow: 0 0 0 3px rgba(214, 163, 0, .18); }
+    .count {
+      align-self: end;
+      display: grid;
+      place-items: center;
+      min-height: 38px;
+      border-radius: 8px;
+      background: #f8fafc;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      font-weight: 900;
+    }
+
+    .cards { display: grid; gap: 12px; }
+    .match-card {
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid #d0d7de;
+      border-left: 6px solid var(--mixed);
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(38, 48, 64, .08);
+    }
+    .match-card.physical { border-left-color: var(--physical); }
+    .match-card.magic { border-left-color: var(--magic); }
+    .match-card.death { border-left-color: var(--death); }
+    .match-card.endurance { border-left-color: var(--endurance); }
+    .match-card.mixed { border-left-color: var(--mixed); }
+    .card-head { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 8px 10px; border-bottom: 1px solid #d0d7de; background: #f6f8fa; }
+    .head-main { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .type-badge, .stability-badge, .date-badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: #243040;
+      font-size: 12px;
+      font-weight: 1000;
+    }
+    .type-badge.physical { background: var(--physical); }
+    .type-badge.magic { background: var(--magic); }
+    .type-badge.death { background: var(--death); }
+    .type-badge.endurance { background: var(--endurance); }
+    .type-badge.mixed { background: var(--mixed); }
+    .stability-badge.stable { background: #bbf7d0; color: #166534; }
+    .stability-badge.unstable { background: #fde68a; color: #854d0e; }
+    .stability-badge.risky { background: #fecaca; color: #991b1b; }
+    .date-badge { background: #e5e7eb; color: #475467; }
+
+    .match-body { display: grid; grid-template-columns: minmax(0, 1fr) 42px minmax(0, 1fr); gap: 8px; padding: 10px; align-items: stretch; background: #ffffff; }
+    .side-panel { padding: 9px; border-radius: 10px; border: 1px solid #d0d7de; min-width: 0; box-shadow: none; }
+    .enemy-panel { background: #e8edf5; border-color: #c7d0dc; }
+    .own-panel { background: #fff0df; border-color: #e4c4a5; }
+    .side-title { display: flex; justify-content: space-between; color: #334155; font-size: 12px; font-weight: 1000; margin-bottom: 7px; text-shadow: none; }
+    .vs { display: grid; place-items: center; align-self: center; justify-self: center; width: 36px; height: 36px; border-radius: 8px; background: #e5e7eb; color: #475467; font-size: 14px; font-weight: 1000; text-shadow: none; box-shadow: none; }
+    .unit-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+    .name-card {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 48px;
+      padding: 8px 7px;
+      border-radius: 9px;
+      border: 1px solid #c9d2df;
+      color: #243040;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 1000;
+      overflow-wrap: anywhere;
+      box-shadow: none;
+    }
+    .enemy-panel .name-card { background: #f8fafc; border-color: #c7d0dc; }
+    .own-panel .name-card { background: #fffaf5; border-color: #e4c4a5; }
+    .name-card.pet { min-height: 38px; padding-top: 16px; font-size: 12px; }
+    .enemy-panel .name-card.pet { background: #dbe3ef !important; border-color: #b9c4d1; }
+    .own-panel .name-card.pet { background: #ffe4c7 !important; border-color: #e4b27e; }
+    .name-card.empty-name { opacity: .38; }
+    .pet-label { position: absolute; top: 5px; left: 50%; transform: translateX(-50%); padding: 1px 6px; border-radius: 999px; background: #6b7280; color: #fff; font-size: 9px; font-weight: 1000; }
+    .position-badge { position: absolute; top: -8px; right: -6px; display: grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 50%; background: #dbeafe; border: 2px solid #93c5fd; color: #1d4ed8; font-size: 12px; font-weight: 1000; box-shadow: 0 1px 4px rgba(30, 64, 175, .18); }
+
+    .detail-area { display: grid; grid-template-columns: 1.35fr 1fr .85fr; gap: 8px; padding: 0 10px 10px; background: #ffffff; }
+    .detail-box { padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: #f8fafc; }
+    .detail-box h3 { margin: 0 0 6px; color: #334155; font-size: 12px; }
+    .detail-list { display: grid; gap: 5px; }
+    .equipment-note { margin-bottom: 7px; padding: 7px 9px; border-radius: 8px; background: #fff7cc; border: 1px solid #f4d36b; color: #334155; font-size: 12px; font-weight: 800; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .equipment-note-label { display: inline-flex; margin-right: 6px; color: #92400e; font-weight: 1000; }
+    .skill-note { margin-top: 7px; padding: 7px 9px; border-radius: 8px; background: #fff7cc; border: 1px solid #f4d36b; color: #334155; font-size: 12px; font-weight: 800; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .skill-note-label { display: inline-flex; margin-right: 6px; color: #92400e; font-weight: 1000; }
+    .memo-box { background: #f8fafc; border-color: var(--line); }
+    .memo-box .memo-chip { background: #fff7cc; border-color: #f4d36b; }
+    .equip-table { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .equip-card { display: grid; align-content: start; gap: 4px; min-height: 132px; padding: 8px; border-radius: 8px; background: #ffffff; border: 1px solid #e2e8f0; font-size: 11px; }
+    .equip-char { display: inline-flex; width: fit-content; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 999px; background: #dbeafe; border: 1px solid #93c5fd; color: #1e3a8a; font-weight: 1000; margin-bottom: 4px; }
+    .equip-line { display: grid; grid-template-columns: 68px 1fr; gap: 5px; }
+    .equip-label { color: #475467; font-weight: 1000; }
+    .equip-value { color: #1e293b; font-weight: 800; overflow-wrap: anywhere; }
+    .skill-formation { display: grid; grid-template-columns: minmax(0, 1fr) 170px; gap: 10px; align-items: start; }
+    .skill-route { display: grid; gap: 6px; align-items: start; }
+    .skill-step { display: grid; grid-template-columns: 24px 1fr; gap: 6px; align-items: center; }
+    .skill-number { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #e5e7eb; color: #475467; font-size: 11px; font-weight: 1000; }
+    .skill-chip { padding: 5px 8px; border-radius: 999px; background: #dbeafe; border: 1px solid #93c5fd; color: #1e3a8a; font-size: 12px; font-weight: 1000; }
+    .memo-chip { padding: 7px 8px; border-radius: 8px; background: #fff; border: 1px solid #e2e8f0; color: #334155; font-size: 12px; font-weight: 800; white-space: pre-wrap; overflow-wrap: anywhere; }
+    details.detail-box summary { cursor: pointer; color: #334155; font-size: 12px; font-weight: 1000; }
+    details.detail-box h3 { display: none; }
+    .empty { padding: 24px 16px; border: 1px dashed #94a3b8; border-radius: 10px; background: #fff; color: var(--muted); text-align: center; font-weight: 900; }
+
+    .editor-card, .master-card { padding: 14px; background: #ffffff; border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); }
+    .editor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-section { display: grid; gap: 8px; padding: 10px; background: #ffffff; border: 1px solid #d0d7de; border-radius: 10px; }
+    .form-section h3, .master-card h3 { margin: 0; font-size: 15px; }
+    .wide { grid-column: 1 / -1; }
+    .combo-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .build-grid { display: grid; gap: 8px; }
+    .build-row { display: grid; grid-template-columns: 150px repeat(5, minmax(0, 1fr)) 174px; gap: 8px; align-items: end; padding: 8px; background: #ffffff; border: 1px solid #dbeafe; border-radius: 10px; }
+    .build-name { align-self: stretch; display: grid; align-content: center; gap: 2px; padding: 7px 9px; border-radius: 8px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; overflow-wrap: anywhere; }
+    .build-name-label { color: #64748b; font-size: 10px; font-weight: 900; }
+    .build-name-value { font-size: 14px; font-weight: 1000; }
+    .position-row { display: grid; grid-template-columns: repeat(5, 30px); gap: 4px; }
+    .pos-button {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid #b9c4d1;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 1000;
+    }
+    .pos-button.active { background: #fef3c7; color: #92400e; border-color: #f59e0b; box-shadow: 0 0 0 2px rgba(245,158,11,.14); }
+    .pos-button.disabled { opacity: .35; cursor: not-allowed; }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .editor-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+
+    .formation-grid { display: grid; grid-template-columns: repeat(4, minmax(150px, 1fr)); gap: 8px; }
+    .formation-card {
+      position: relative;
+      min-height: 116px;
+      padding: 8px;
+      border-radius: 12px;
+      border: 2px solid #d0d7de;
+      background: #f8fafc;
+      box-shadow: none;
+      color: #243040;
+      font-weight: 1000;
+      overflow: hidden;
+    }
+    .formation-card.active { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.13); }
+    .formation-board { position: relative; height: 78px; margin-bottom: 6px; border-radius: 8px; background: #eef2f7; }
+    .formation-dot {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #dbeafe;
+      color: #1e3a8a;
+      border: 1px solid #93c5fd;
+      font-size: 12px;
+      font-weight: 1000;
+      text-shadow: none;
+    }
+    .formation-dot.front { background: #dbeafe; color: #1e3a8a; border-color: #93c5fd; }
+    .formation-dot.back { background: #fce7f3; color: #9d174d; border-color: #f9a8d4; }
+    .formation-name { text-align: center; font-size: 13px; text-shadow: none; }
+    .formation-mini { display: grid; gap: 5px; }
+    .formation-mini-title { color: #475467; font-size: 12px; font-weight: 1000; }
+    .formation-mini-board { position: relative; width: 160px; max-width: 100%; height: 76px; margin-top: 2px; border-radius: 8px; background: #f1f5f9; border: 1px solid #d0d7de; }
+    .formation-slot { position: absolute; width: 30px; min-height: 26px; padding: 2px; border-radius: 50%; background: #ffffff; border: 1px solid #d0d7de; color: #64748b; font-size: 12px; font-weight: 1000; text-align: center; overflow-wrap: anywhere; transform: translate(-50%, -50%); }
+    .formation-slot.front { background: #dbeafe; color: #1e3a8a; border-color: #93c5fd; }
+    .formation-slot.back { background: #fce7f3; color: #9d174d; border-color: #f9a8d4; }
+    .formation-slot.selected { box-shadow: 0 0 0 3px rgba(37, 99, 235, .14); outline: 1px solid #60a5fa; }
+
+    .combo { position: relative; min-width: 0; }
+    .combo-input-wrap { position: relative; }
+    .combo input { padding-right: 32px; height: 38px; background: #ffffff; border-color: #d0d7de; }
+    .combo-arrow { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: #1d4ed8; pointer-events: none; font-size: 12px; font-weight: 1000; }
+    .combo-menu { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 4px); max-height: 240px; overflow: auto; padding: 6px; border-radius: 10px; background: #eaf4ff; border: 1px solid #b8c7d9; box-shadow: 0 8px 18px rgba(30, 41, 59, .16); }
+    .combo-option, .combo-add { width: 100%; min-height: 32px; padding: 6px 8px; border-radius: 8px; background: #ffffff; color: var(--text); text-align: left; font-size: 13px; font-weight: 800; }
+    .combo-option:hover { background: #eaf4ff; }
+    .combo-option.selected, .combo-option:focus { background: #e5e7eb; }
+    .combo-add { margin-top: 4px; color: #15803d; border-top: 1px solid #e2e8f0; border-radius: 0; }
+    .combo-empty { padding: 8px; color: var(--muted); font-size: 12px; font-weight: 800; }
+
+    .master-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    .master-card { display: grid; gap: 10px; min-width: 0; }
+    .master-types { background: #eef2ff; }
+    .master-stabilities { background: #fef3c7; }
+    .master-characters { background: #fef9c3; }
+    .master-pets { background: #ecfdf5; }
+    .master-weaponSets, .master-armorSets { background: #eff6ff; }
+    .master-rings { background: #f3e8ff; }
+    .master-weaponMainOptions, .master-armorMainOptions { background: #fff7ed; }
+    .master-add { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
+    .master-extra { display: grid; gap: 6px; }
+    .master-list { display: grid; gap: 6px; max-height: 520px; overflow: auto; padding-right: 2px; }
+    .master-item { display: grid; grid-template-columns: 1fr auto auto; gap: 5px; align-items: center; padding: 7px; border: 1px solid #d4dbe8; border-radius: 8px; background: #ffffff; }
+    .master-name { display: inline-flex; min-height: 28px; align-items: center; padding: 4px 8px; border-radius: 999px; background: #e2e8f0; color: #1e293b; font-size: 12px; font-weight: 900; overflow-wrap: anywhere; }
+    .master-sub { display: block; color: #64748b; font-size: 11px; font-weight: 800; margin-top: 3px; }
+
+    body.mode-mobile .app { width: min(430px, calc(100% - 12px)); padding-top: 8px; }
+    body.mode-mobile .topbar, body.mode-mobile .toolbar, body.mode-mobile .editor-grid { grid-template-columns: 1fr; }
+    body.mode-mobile .match-body { grid-template-columns: 1fr; padding: 8px; gap: 7px; }
+    body.mode-mobile .vs { width: 36px; height: 28px; min-height: 28px; font-size: 13px; }
+    body.mode-mobile .unit-row, body.mode-mobile .combo-grid, body.mode-mobile .skills-grid, body.mode-mobile .formation-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    body.mode-mobile .skill-formation { grid-template-columns: 1fr; }
+    body.mode-mobile .detail-area { grid-template-columns: 1fr; padding: 0 8px 8px; gap: 7px; }
+    body.mode-mobile .equip-table { grid-template-columns: 1fr; gap: 8px; }
+    body.mode-mobile .equip-card { min-height: auto; gap: 6px; padding: 10px; font-size: 12px; }
+    body.mode-mobile .equip-char { margin-bottom: 4px; font-size: 13px; }
+    body.mode-mobile .equip-line { grid-template-columns: 78px minmax(0, 1fr); gap: 8px; padding: 3px 0; align-items: start; border-top: 1px solid #eef2f7; }
+    body.mode-mobile .equip-line:first-of-type { border-top: 0; }
+    body.mode-mobile .equip-label { color: #334155; }
+    body.mode-mobile .equip-value { font-weight: 1000; line-height: 1.45; overflow-wrap: anywhere; }
+    body.mode-mobile .equip-value.empty-value { color: #94a3b8; font-weight: 800; }
+    body.mode-mobile .build-row { grid-template-columns: 1fr; }
+    body.mode-mobile .master-grid { grid-template-columns: 1fr; }
+    body.mode-mobile h1 { font-size: 20px; }
+    body.mode-mobile .tabs, body.mode-mobile .mode-switch, body.mode-mobile .actions, body.mode-mobile .editor-actions { justify-content: stretch; }
+    body.mode-mobile .button, body.mode-mobile .tab-button, body.mode-mobile .mode-button { flex: 1; }
+
+    @media (max-width: 760px) {
+      body:not(.mode-pc) .app { width: min(430px, calc(100% - 12px)); padding-top: 8px; }
+      body:not(.mode-pc) .topbar, body:not(.mode-pc) .toolbar, body:not(.mode-pc) .editor-grid { grid-template-columns: 1fr; }
+      body:not(.mode-pc) .match-body { grid-template-columns: 1fr; padding: 8px; gap: 7px; }
+      body:not(.mode-pc) .vs { width: 36px; height: 28px; min-height: 28px; font-size: 13px; }
+      body:not(.mode-pc) .unit-row, body:not(.mode-pc) .combo-grid, body:not(.mode-pc) .skills-grid, body:not(.mode-pc) .formation-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      body:not(.mode-pc) .skill-formation { grid-template-columns: 1fr; }
+      body:not(.mode-pc) .detail-area { grid-template-columns: 1fr; padding: 0 8px 8px; gap: 7px; }
+      body:not(.mode-pc) .equip-table { grid-template-columns: 1fr; gap: 8px; }
+      body:not(.mode-pc) .equip-card { min-height: auto; gap: 6px; padding: 10px; font-size: 12px; }
+      body:not(.mode-pc) .equip-char { margin-bottom: 4px; font-size: 13px; }
+      body:not(.mode-pc) .equip-line { grid-template-columns: 78px minmax(0, 1fr); gap: 8px; padding: 3px 0; align-items: start; border-top: 1px solid #eef2f7; }
+      body:not(.mode-pc) .equip-line:first-of-type { border-top: 0; }
+      body:not(.mode-pc) .equip-label { color: #334155; }
+      body:not(.mode-pc) .equip-value { font-weight: 1000; line-height: 1.45; overflow-wrap: anywhere; }
+      body:not(.mode-pc) .equip-value.empty-value { color: #94a3b8; font-weight: 800; }
+      body:not(.mode-pc) .build-row { grid-template-columns: 1fr; }
+      body:not(.mode-pc) .master-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 1180px) { .master-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <h1>セブンナイツ リバース 相性表</h1>
+        <p class="subtitle">ギルド戦の敵編成と対策編成を、PC編集・スマホ閲覧の両方で管理できます。</p>
+      </div>
+      <div class="top-actions">
+        <div class="mode-switch">
+          <button class="mode-button" type="button" data-mode="pc">PC表示</button>
+          <button class="mode-button" type="button" data-mode="mobile">スマホ表示</button>
+        </div>
+        <div class="actions">
+          <button class="button add" id="newEntryButton" type="button">＋ 新規登録</button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="画面切り替え">
+      <button class="tab-button active" type="button" data-tab="list">相性表</button>
+      <button class="tab-button" type="button" data-tab="editor">編成登録</button>
+      <button class="tab-button" type="button" data-tab="masters">マスタ管理</button>
+    </nav>
+
+    <section class="view active" id="listView">
+      <section class="toolbar">
+        <div class="field"><label for="searchInput">全体検索</label><input id="searchInput" type="search" placeholder="リン / 聖騎士 / 復活 / 安定 / メモ"></div>
+        <div class="field"><label for="typeFilter">構成タイプ</label><div id="typeFilterCombo"></div></div>
+        <div class="count" id="resultCount">0件</div>
+      </section>
+      <section class="cards" id="cards"></section>
+    </section>
+
+    <section class="view" id="editorView">
+      <section class="editor-card">
+        <input type="hidden" id="entryId">
+        <div class="editor-grid">
+          <section class="form-section">
+            <h3>敵編成</h3>
+            <div class="combo-grid" id="enemyFields"></div>
+          </section>
+          <section class="form-section">
+            <h3>自分の対策編成</h3>
+            <div class="combo-grid" id="ownFields"></div>
+          </section>
+          <section class="form-section wide">
+            <h3>装備設定</h3>
+            <div class="build-grid" id="buildSettings"></div>
+            <div class="field"><label for="equipmentMemo">装備メモ</label><textarea id="equipmentMemo" placeholder="代替の装備候補、敏捷値（参考）など"></textarea></div>
+          </section>
+          <section class="form-section wide">
+            <h3>陣形</h3>
+            <label>自分陣形</label>
+            <div class="formation-grid" id="ownFormationCards"></div>
+          </section>
+          <section class="form-section wide">
+            <h3>タイプ・勝率・スキル順</h3>
+            <div class="combo-grid" id="metaFields"></div>
+            <div class="skills-grid" id="skillFields"></div>
+            <div class="field"><label for="skillMemo">スキル補足メモ</label><textarea id="skillMemo" placeholder="スキル順の補足や代替手順"></textarea></div>
+            <div class="field"><label for="memo">メモ</label><textarea id="memo" placeholder="注意点、事故ポイント、狙いなど"></textarea></div>
+          </section>
+        </div>
+        <div class="editor-actions">
+          <button class="button" id="clearEditorButton" type="button">入力クリア</button>
+          <button class="button save" id="saveEntryButton" type="button">保存</button>
+        </div>
+      </section>
+    </section>
+
+    <section class="view" id="mastersView">
+      <section class="master-grid" id="masterGrid"></section>
+    </section>
+  </main>
+
+  <script>
+    const ENTRY_STORAGE_KEY = "sevenknights_matchups_private_v2";
+    const MASTER_STORAGE_KEY = "sevenknights_masters_private_v2";
+    const MODE_STORAGE_KEY = "sevenknights_display_mode_private_v1";
+
+    const TYPE_OPTIONS = [
+      { value: "physical", label: "物理" },
+      { value: "magic", label: "魔法" },
+      { value: "death", label: "即死" },
+      { value: "endurance", label: "耐久" },
+      { value: "mixed", label: "混合" }
+    ];
+    const TYPE_LABELS = Object.fromEntries(TYPE_OPTIONS.map((item) => [item.value, item.label]));
+    const WIN_RATE_OPTIONS = Array.from({ length: 11 }, (_, index) => `${100 - index * 10}%`);
+    const FORMATIONS = [
+      { id: "basic", name: "基本型", points: [[34, 68], [66, 68], [22, 32], [50, 32], [78, 32]], front: [1, 2] },
+      { id: "balance", name: "バランス型", points: [[22, 68], [50, 68], [78, 68], [36, 32], [64, 32]], front: [1, 2, 3] },
+      { id: "attack", name: "攻撃型", points: [[50, 68], [14, 32], [38, 32], [62, 32], [86, 32]], front: [1] },
+      { id: "defense", name: "防御型", points: [[14, 68], [38, 68], [62, 68], [86, 68], [50, 32]], front: [1, 2, 3, 4] }
+    ];
+
+    const DEFAULT_MASTERS = {
+      types: ["物理", "魔法", "即死", "耐久", "混合"],
+      stabilities: WIN_RATE_OPTIONS,
+      characters: [
+        { name: "ルディ" }, { name: "アイリーン" }, { name: "レイチェル" }, { name: "デロンズ" },
+        { name: "スパイク" }, { name: "ジェイブ" }, { name: "クリス" }, { name: "ヴァネッサ" },
+        { name: "ファイ" }, { name: "リン" }, { name: "エース" }, { name: "カリン" },
+        { name: "セイン" }, { name: "テオ" }, { name: "カルマ" }, { name: "カイル" }
+      ],
+      pets: ["ルー", "イリン", "リチェル", "クリ", "パイク", "デロ", "ウィンディ", "ユウ", "ヨラン", "ジェオ"],
+      weaponSets: ["聖騎士", "暗殺者", "調律者", "一番槍", "衛士", "復讐者", "追跡者", "守護者", "呪術師"],
+      weaponMainOptions: ["フェイタルヒット率", "クリティカル率", "与クリティカルダメージ", "すべての攻撃力(%)", "すべての攻撃力", "防御力(%)", "防御力", "HP(%)", "HP", "デバフ回避妨害率"],
+      armorSets: ["聖騎士", "暗殺者", "調律者", "一番槍", "衛士", "復讐者", "追跡者", "守護者", "呪術師"],
+      armorMainOptions: ["被ダメージ減少", "ブロック率", "すべての攻撃力(%)", "すべての攻撃力", "防御力(%)", "防御力", "HP(%)", "HP", "デバフ回避率"],
+      rings: ["復活", "権能", "不死", "即死"]
+    };
+    const MASTER_LABELS = {
+      types: "構成タイプ",
+      stabilities: "勝率",
+      characters: "キャラ",
+      pets: "ペット",
+      weaponSets: "武器装備",
+      weaponMainOptions: "武器メインOP",
+      armorMainOptions: "防具メインOP",
+      rings: "指輪"
+    };
+
+    const SAMPLE_DATA = [{
+      id: "sample-1",
+      type: "magic",
+      stability: "80%",
+      updatedAt: today(),
+      enemy: { chars: ["リン", "スパイク", "デロンズ"], pet: "デロ" },
+      own: {
+        chars: [
+          { name: "ルディ", weaponSet: "聖騎士", weaponMain: "HP(%)", armorSet: "守護者", armorMain: "HP(%)", ring: "復活", position: 1 },
+          { name: "クリス", weaponSet: "呪術師", weaponMain: "すべての攻撃力(%)", armorSet: "聖騎士", armorMain: "防御力(%)", ring: "権能", position: 3 },
+          { name: "ファイ", weaponSet: "暗殺者", weaponMain: "クリティカル率", armorSet: "衛士", armorMain: "HP", ring: "即死", position: 5 }
+        ],
+        pet: "ジェオ"
+      },
+      ownFormation: "basic",
+      skills: ["リン：上", "リン：下", "スパイク：下"],
+      skillMemo: "3手目で止まらない場合は火力スキルへ。",
+      equipmentMemo: "速度寄せ。デバフ対策を厚めにする。",
+      memo: "初手を受けてから切り返す。速度寄せ。デバフ対策を厚めにする。"
+    }];
+
+    let masters = loadMasters();
+    let entries = loadEntries();
+    let draft = emptyDraft();
+    let openComboId = null;
+    let comboFilters = {};
+    let listTypeFilter = "all";
+
+    const q = (selector, root = document) => root.querySelector(selector);
+    const qa = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+
+    qa(".tab-button").forEach((button) => button.addEventListener("click", () => switchTab(button.dataset.tab)));
+    qa(".mode-button").forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
+    q("#newEntryButton").addEventListener("click", () => openEditor());
+    q("#saveEntryButton").addEventListener("click", saveEntry);
+    q("#clearEditorButton").addEventListener("click", () => openEditor());
+    q("#searchInput").addEventListener("input", renderList);
+    q("#skillMemo").addEventListener("input", () => draft.skillMemo = q("#skillMemo").value);
+    q("#equipmentMemo").addEventListener("input", () => draft.equipmentMemo = q("#equipmentMemo").value);
+    q("#memo").addEventListener("input", () => draft.memo = q("#memo").value);
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".combo")) {
+        openComboId = null;
+        comboFilters = {};
+        renderEditor();
+        renderTypeFilter();
+      }
+    });
+
+    setMode(localStorage.getItem(MODE_STORAGE_KEY) || "pc");
+    renderAll();
+
+    function loadMasters() {
+      const saved = localStorage.getItem(MASTER_STORAGE_KEY);
+      const base = cloneData(DEFAULT_MASTERS);
+      if (!saved) return base;
+      try {
+        const parsed = JSON.parse(saved);
+        Object.keys(base).forEach((key) => {
+          if (!Array.isArray(parsed[key])) return;
+          if (key === "characters") base[key] = uniqueCharacters([...parsed[key].map(normalizeCharacter), ...base[key]]);
+          else if (key === "stabilities") base[key] = unique([...parsed[key].map(normalizeWinRate), ...base[key]]);
+          else base[key] = unique([...parsed[key], ...base[key]]);
+        });
+        return base;
+      } catch (error) {
+        return base;
+      }
+    }
+
+    function loadEntries() {
+      const saved = localStorage.getItem(ENTRY_STORAGE_KEY);
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          return Array.isArray(parsed) ? parsed.map(normalizeEntry) : cloneData(SAMPLE_DATA);
+        } catch (error) {
+          return cloneData(SAMPLE_DATA);
+        }
+      }
+      const oldKeys = ["sevenknights_reverse_name_cards_v2", "sevenknights_reverse_name_cards_v1", "sevenknights_reverse_counter_builds_v3"];
+      for (const key of oldKeys) {
+        const oldSaved = localStorage.getItem(key);
+        if (!oldSaved) continue;
+        try {
+          const oldEntries = JSON.parse(oldSaved);
+          if (Array.isArray(oldEntries)) return oldEntries.map(convertOldEntry);
+        } catch (error) {}
+      }
+      localStorage.setItem(ENTRY_STORAGE_KEY, JSON.stringify(SAMPLE_DATA));
+      return cloneData(SAMPLE_DATA);
+    }
+
+    function convertOldEntry(entry) {
+      const oldOwn = entry.own && entry.own.chars ? entry.own.chars : [];
+      return normalizeEntry({
+        id: entry.id || createId(),
+        type: entry.type || "mixed",
+        stability: normalizeWinRate(entry.stability),
+        updatedAt: entry.updatedAt || today(),
+        enemy: { chars: normalizeThree(entry.enemy && entry.enemy.chars), pet: entry.enemy && entry.enemy.pet || "" },
+        own: { chars: normalizeThree(oldOwn), pet: entry.own && entry.own.pet || entry.ownPet || "" },
+        ownFormation: entry.ownFormation || "basic",
+        skills: normalizeThree(entry.skills || []).map(normalizeSkillLabel),
+        skillMemo: entry.skillMemo || "",
+        equipmentMemo: entry.equipmentMemo || "",
+        memo: entry.memo || ""
+      });
+    }
+
+    function normalizeEntry(entry) {
+      return {
+        id: entry.id || createId(),
+        type: normalizeTypeValue(entry.type),
+        stability: normalizeWinRate(entry.stability),
+        updatedAt: entry.updatedAt || today(),
+        enemy: { chars: normalizeThree(entry.enemy && entry.enemy.chars), pet: entry.enemy && entry.enemy.pet || "" },
+        own: { chars: normalizeThree(entry.own && entry.own.chars).map(normalizeOwnChar), pet: entry.own && entry.own.pet || "" },
+        ownFormation: entry.ownFormation || "basic",
+        skills: normalizeThree(entry.skills).map(normalizeSkillLabel),
+        skillMemo: entry.skillMemo || "",
+        equipmentMemo: entry.equipmentMemo || "",
+        memo: entry.memo || ""
+      };
+    }
+
+    function normalizeOwnChar(item) {
+      if (typeof item === "string") return { name: item, weaponSet: "", weaponMain: "", armorSet: "", armorMain: "", ring: "", position: "" };
+      const rawPosition = item && item.position;
+      const position = Number(rawPosition);
+      return {
+        name: item && item.name || "",
+        weaponSet: item && (item.weaponSet || item.equipment) || "",
+        weaponMain: item && (item.weaponMain || item.mainOption) || "",
+        armorSet: item && item.armorSet || "",
+        armorMain: item && item.armorMain || "",
+        ring: item && item.ring || "",
+        position: Number.isInteger(position) && position >= 1 && position <= 5 ? position : ""
+      };
+    }
+
+    function renderAll() {
+      renderTypeFilter();
+      renderList();
+      renderEditor();
+      renderMasters();
+    }
+
+    function switchTab(tab) {
+      qa(".view").forEach((view) => view.classList.toggle("active", view.id === `${tab}View`));
+      qa(".tab-button").forEach((button) => button.classList.toggle("active", button.dataset.tab === tab));
+    }
+
+    function setMode(mode) {
+      document.body.classList.toggle("mode-pc", mode === "pc");
+      document.body.classList.toggle("mode-mobile", mode === "mobile");
+      qa(".mode-button").forEach((button) => button.classList.toggle("active", button.dataset.mode === mode));
+      localStorage.setItem(MODE_STORAGE_KEY, mode);
+      renderList();
+    }
+
+    function renderTypeFilter() {
+      renderCombo("#typeFilterCombo", {
+        label: "",
+        key: "list.type",
+        value: listTypeFilter,
+        options: [{ value: "all", label: "すべて" }, ...typeOptions()],
+        optionObjects: true,
+        noBlank: true,
+        allowAdd: false
+      });
+    }
+
+    function renderList() {
+      const keyword = normalize(q("#searchInput").value);
+      const filtered = entries.filter((entry) => {
+        const text = [typeLabel(entry.type), entry.stability, entry.updatedAt, ...entry.enemy.chars, entry.enemy.pet, ...entry.own.chars.flatMap((char) => [char.name, char.weaponSet, char.weaponMain, char.armorSet, char.armorMain, char.ring]), entry.own.pet, ...entry.skills, entry.skillMemo, entry.equipmentMemo, entry.memo].join(" ");
+        return normalize(text).includes(keyword) && (listTypeFilter === "all" || entry.type === listTypeFilter);
+      });
+      q("#resultCount").textContent = `${filtered.length}件`;
+      q("#cards").innerHTML = filtered.length ? "" : '<div class="empty">該当する相性表カードがありません。</div>';
+      filtered.forEach((entry) => {
+        const card = document.createElement("article");
+        card.className = `match-card ${typeClass(entry.type)}`;
+        const mobile = document.body.classList.contains("mode-mobile") || (innerWidth <= 760 && !document.body.classList.contains("mode-pc"));
+        card.innerHTML = `
+          <div class="card-head">
+            <div class="head-main">
+              <span class="type-badge ${typeClass(entry.type)}">${typeLabel(entry.type)}</span>
+              <span class="stability-badge ${stabilityClass(entry.stability)}">勝率 ${escapeHtml(entry.stability)}</span>
+              <span class="date-badge">更新 ${escapeHtml(entry.updatedAt)}</span>
+            </div>
+            <div class="actions">
+              <button class="mini-button edit" type="button" data-action="edit" data-id="${entry.id}">編集</button>
+              <button class="mini-button danger" type="button" data-action="delete" data-id="${entry.id}">削除</button>
+            </div>
+          </div>
+          <div class="match-body">
+            ${sidePanelTemplate("enemy", "敵編成", entry.enemy)}
+            <div class="vs">VS</div>
+            ${sidePanelTemplate("own", "自分の対策編成", entry.own, entry.ownFormation)}
+          </div>
+          <div class="detail-area">
+            ${detailsBox("装備", equipmentTemplate(entry), mobile)}
+            ${detailsBox("スキル順・陣形", skillFormationTemplate(entry), mobile)}
+            ${detailsBox("メモ", `<div class="memo-chip">${escapeHtml(entry.memo || "未入力")}</div>`, mobile, "memo-box")}
+          </div>
+        `;
+        q("#cards").appendChild(card);
+      });
+      qa("button[data-action]", q("#cards")).forEach((button) => button.addEventListener("click", handleCardAction));
+    }
+
+    function sidePanelTemplate(side, title, team, formationId) {
+      const sideNote = side === "own" ? "陣形あり" : "3キャラ＋PET";
+      const units = side === "own" ? team.chars.map((char) => nameCardTemplate(char.name, false, char.position)) : team.chars.map((name) => nameCardTemplate(name));
+      return `<section class="side-panel ${side}-panel"><div class="side-title"><span>${title}</span><span>${sideNote}</span></div><div class="unit-row">${units.join("")}${nameCardTemplate(team.pet, true)}</div></section>`;
+    }
+
+    function nameCardTemplate(name, pet, position) {
+      const positionBadge = !pet && position ? `<span class="position-badge">${Number(position)}</span>` : "";
+      return `<div class="name-card${pet ? " pet" : ""}${name ? "" : " empty-name"}">${pet ? '<span class="pet-label">PET</span>' : positionBadge}${escapeHtml(name || "未選択")}</div>`;
+    }
+
+    function formationMiniTemplate(formationId, chars = []) {
+      const formation = getFormation(formationId);
+      return `<div class="formation-mini"><div class="formation-mini-title">${escapeHtml(formation.name)}</div><div class="formation-mini-board">${[1,2,3,4,5].map((position) => {
+        if ((formation.hidden || []).includes(position)) return "";
+        const selected = chars.some((item) => Number(item.position) === position);
+        const point = formation.points[position - 1];
+        const side = formation.front.includes(position) ? " front" : " back";
+        return `<div class="formation-slot${side}${selected ? " selected" : ""}" style="left:${point[0]}%;top:${point[1]}%">${position}</div>`;
+      }).join("")}</div></div>`;
+    }
+
+    function detailsBox(title, html, collapsed, extraClass = "") {
+      const classes = `detail-box${extraClass ? ` ${extraClass}` : ""}`;
+      if (collapsed) return `<details class="${classes}"><summary>${title}</summary><div class="detail-list">${html}</div></details>`;
+      return `<section class="${classes}"><h3>${title}</h3><div class="detail-list">${html}</div></section>`;
+    }
+
+    function equipmentTemplate(entry) {
+      return `<div class="equipment-note"><span class="equipment-note-label">装備メモ：</span>${escapeHtml(entry.equipmentMemo || "未入力")}</div>
+      <div class="equip-table">
+        ${entry.own.chars.map((char, index) => `
+          <div class="equip-card">
+            <div class="equip-char">${escapeHtml(char.name || `${index + 1}枠目`)}</div>
+            <div class="equip-line"><span class="equip-label">武器装備：</span>${equipValue(char.weaponSet)}</div>
+            <div class="equip-line"><span class="equip-label">武器OP：</span>${equipValue(char.weaponMain)}</div>
+            <div class="equip-line"><span class="equip-label">防具装備：</span>${equipValue(char.armorSet)}</div>
+            <div class="equip-line"><span class="equip-label">防具OP：</span>${equipValue(char.armorMain)}</div>
+            <div class="equip-line"><span class="equip-label">指輪：</span>${equipValue(char.ring)}</div>
+          </div>
+        `).join("")}
+      </div>`;
+    }
+
+    function equipValue(value) {
+      return `<span class="equip-value${value ? "" : " empty-value"}">${escapeHtml(value || "未設定")}</span>`;
+    }
+
+    function skillTemplate(entry) {
+      const steps = entry.skills.filter(Boolean).map((skill, index) => `
+        <div class="skill-step"><span class="skill-number">${index + 1}</span><span class="skill-chip">${escapeHtml(skill)}</span></div>
+      `).join("");
+      return `<div class="skill-route">${steps || '<span class="skill-chip">未登録</span>'}</div><div class="skill-note"><span class="skill-note-label">スキル補足メモ：</span>${escapeHtml(entry.skillMemo || "未入力")}</div>`;
+    }
+
+    function skillFormationTemplate(entry) {
+      return `<div class="skill-formation"><div>${skillTemplate(entry)}</div>${formationMiniTemplate(entry.ownFormation, entry.own.chars)}</div>`;
+    }
+
+    function handleCardAction(event) {
+      const id = event.currentTarget.dataset.id;
+      if (event.currentTarget.dataset.action === "edit") openEditor(entries.find((entry) => entry.id === id));
+      if (event.currentTarget.dataset.action === "delete" && confirm("この相性表カードを削除しますか？")) {
+        entries = entries.filter((entry) => entry.id !== id);
+        saveEntries();
+        renderList();
+      }
+    }
+
+    function openEditor(entry) {
+      draft = entry ? cloneData(entry) : emptyDraft();
+      q("#entryId").value = entry ? entry.id : "";
+      q("#skillMemo").value = draft.skillMemo || "";
+      q("#equipmentMemo").value = draft.equipmentMemo || "";
+      q("#memo").value = draft.memo || "";
+      openComboId = null;
+      comboFilters = {};
+      renderEditor();
+      switchTab("editor");
+    }
+
+    function renderEditor() {
+      renderComboGroup("#enemyFields", [
+        comboSpec("敵キャラ1", "enemy.char.0", draft.enemy.chars[0], charNames(), "characters"),
+        comboSpec("敵キャラ2", "enemy.char.1", draft.enemy.chars[1], charNames(), "characters"),
+        comboSpec("敵キャラ3", "enemy.char.2", draft.enemy.chars[2], charNames(), "characters"),
+        comboSpec("敵ペット", "enemy.pet", draft.enemy.pet, masters.pets, "pets")
+      ]);
+      renderComboGroup("#ownFields", [
+        comboSpec("自分キャラ1", "own.char.0", draft.own.chars[0].name, charNames(), "characters"),
+        comboSpec("自分キャラ2", "own.char.1", draft.own.chars[1].name, charNames(), "characters"),
+        comboSpec("自分キャラ3", "own.char.2", draft.own.chars[2].name, charNames(), "characters"),
+        comboSpec("自分ペット", "own.pet", draft.own.pet, masters.pets, "pets")
+      ]);
+      renderBuildSettings();
+      renderFormationEditor();
+      renderComboGroup("#metaFields", [
+        comboSpec("構成タイプ", "type", draft.type, typeOptions(), "types", true),
+        comboSpec("勝率", "stability", draft.stability, masters.stabilities, "stabilities")
+      ]);
+      renderComboGroup("#skillFields", [0, 1, 2].map((i) => comboSpec(`スキル${i + 1}手目`, `skill.${i}`, draft.skills[i], skillOptions(), null)));
+    }
+
+    function renderBuildSettings() {
+      q("#buildSettings").innerHTML = draft.own.chars.map((char, index) => `
+        <div class="build-row">
+          <div class="build-name">${escapeHtml(char.name || `自分キャラ${index + 1}`)}</div>
+          <div id="weapon-set-${index}"></div>
+          <div id="weapon-main-${index}"></div>
+          <div id="armor-set-${index}"></div>
+          <div id="armor-main-${index}"></div>
+          <div id="ring-${index}"></div>
+          <div class="field"><label>位置</label><div class="position-row">${[1,2,3,4,5].map((position) => positionButton(index, position, char.position)).join("")}</div></div>
+        </div>`).join("");
+      draft.own.chars.forEach((char, index) => {
+        renderCombo(`#weapon-set-${index}`, comboSpec("武器装備", `own.weaponSet.${index}`, char.weaponSet, masters.weaponSets, "weaponSets"));
+        renderCombo(`#weapon-main-${index}`, comboSpec("武器メインOP", `own.weaponMain.${index}`, char.weaponMain, masters.weaponMainOptions, "weaponMainOptions"));
+        renderCombo(`#armor-set-${index}`, comboSpec("防具装備", `own.armorSet.${index}`, char.armorSet, masters.weaponSets, "weaponSets"));
+        renderCombo(`#armor-main-${index}`, comboSpec("防具メインOP", `own.armorMain.${index}`, char.armorMain, masters.armorMainOptions, "armorMainOptions"));
+        renderCombo(`#ring-${index}`, comboSpec("指輪", `own.ring.${index}`, char.ring, masters.rings, "rings"));
+      });
+      qa("button[data-position]").forEach((button) => button.addEventListener("click", () => setPosition(Number(button.dataset.index), Number(button.dataset.position))));
+    }
+
+    function positionButton(index, position, current) {
+      const usedByOther = draft.own.chars.some((char, charIndex) => charIndex !== index && Number(char.position) === position);
+      const classes = ["pos-button", Number(current) === position ? "active" : "", usedByOther ? "disabled" : ""].filter(Boolean).join(" ");
+      return `<button class="${classes}" type="button" data-index="${index}" data-position="${position}" ${usedByOther ? "disabled" : ""}>${position}</button>`;
+    }
+
+    function setPosition(index, position) {
+      if (draft.own.chars.some((char, charIndex) => charIndex !== index && Number(char.position) === position)) return;
+      draft.own.chars[index].position = position;
+      renderEditor();
+    }
+
+    function renderFormationEditor() {
+      q("#ownFormationCards").innerHTML = FORMATIONS.map((formation) => formationCard(formation, draft.ownFormation)).join("");
+      qa("button[data-formation-id]", q("#ownFormationCards")).forEach((button) => button.addEventListener("click", () => {
+        draft.ownFormation = button.dataset.formationId;
+        renderFormationEditor();
+      }));
+    }
+
+    function formationCard(formation, current) {
+      return `<button class="formation-card${formation.id === current ? " active" : ""}" type="button" data-formation-id="${formation.id}">
+        <div class="formation-board">${formation.points.map((point, index) => (formation.hidden || []).includes(index + 1) ? "" : `<span class="formation-dot ${formation.front.includes(index + 1) ? "front" : "back"}" style="left:${point[0]}%;top:${point[1]}%">${index + 1}</span>`).join("")}</div>
+        <div class="formation-name">${escapeHtml(formation.name)}</div>
+      </button>`;
+    }
+
+    function skillOptions() {
+      return draft.own.chars
+        .filter((char) => char.name)
+        .flatMap((char) => {
+          return [
+            `${char.name}：上`,
+            `${char.name}：下`
+          ];
+        });
+    }
+
+    function comboSpec(label, key, value, options, masterKey, optionObjects) {
+      return { label, key, value: value || "", options, masterKey, optionObjects: !!optionObjects };
+    }
+
+    function renderComboGroup(selector, specs) {
+      q(selector).innerHTML = specs.map((spec) => `<div id="combo-${safeId(spec.key)}"></div>`).join("");
+      specs.forEach((spec) => renderCombo(`#combo-${safeId(spec.key)}`, spec));
+    }
+
+    function renderCombo(selector, spec) {
+      const root = q(selector);
+      const id = spec.key;
+      const open = openComboId === id;
+      const rawOptions = spec.optionObjects ? spec.options : spec.options.map((value) => ({ value, label: value }));
+      const options = spec.noBlank || rawOptions.some((item) => item.value === "") ? rawOptions : [{ value: "", label: "　" }, ...rawOptions];
+      const display = spec.optionObjects ? labelForValue(options, spec.value) : spec.value;
+      const filter = comboFilters[id] ?? "";
+      const filtered = options.filter((item) => !open || normalize(item.label).includes(normalize(filter)));
+      root.innerHTML = `
+        <div class="combo" data-combo="${escapeHtml(id)}">
+          <label>${escapeHtml(spec.label)}</label>
+          <div class="combo-input-wrap">
+            <input value="${escapeHtml(open ? filter : display)}" data-combo-input="${escapeHtml(id)}" placeholder="選択または検索">
+            <span class="combo-arrow">▼</span>
+          </div>
+          ${open ? `<div class="combo-menu">${filtered.length ? filtered.map((item) => `<button class="combo-option${item.value === spec.value ? " selected" : ""}" type="button" data-combo-value="${escapeHtml(item.value)}">${escapeHtml(item.label)}</button>`).join("") : '<div class="combo-empty">候補がありません</div>'}${spec.masterKey ? '<button class="combo-add" type="button" data-combo-add="1">＋ 新規追加</button>' : ""}</div>` : ""}
+        </div>`;
+      const input = q("[data-combo-input]", root);
+      input.addEventListener("click", (event) => {
+        event.stopPropagation();
+        openComboId = id;
+        comboFilters[id] = "";
+        renderEditor();
+        if (id === "list.type") renderTypeFilter();
+      });
+      input.addEventListener("input", () => {
+        openComboId = id;
+        comboFilters[id] = input.value;
+        renderEditor();
+        if (id === "list.type") renderTypeFilter();
+        setTimeout(() => q(`[data-combo-input="${cssEscape(id)}"]`)?.focus(), 0);
+      });
+      qa(".combo-option", root).forEach((button) => button.addEventListener("click", (event) => {
+        event.stopPropagation();
+        setDraftValue(id, button.dataset.comboValue);
+        delete comboFilters[id];
+        openComboId = null;
+        renderEditor();
+        renderTypeFilter();
+      }));
+      const addButton = q("[data-combo-add]", root);
+      if (addButton) addButton.addEventListener("click", (event) => {
+        event.stopPropagation();
+        addFromCombo(spec);
+      });
+    }
+
+    function addFromCombo(spec) {
+      const name = prompt(`${spec.label}を新規追加`);
+      if (name === null) return;
+      const trimmed = name.trim();
+      if (!trimmed) return alert("空欄は登録できません。");
+      if (spec.masterKey === "characters") {
+        if (masters.characters.some((char) => char.name === trimmed)) return alert("同じ名前はすでに登録されています。");
+        masters.characters.unshift({ name: trimmed });
+      } else {
+        const value = spec.masterKey === "stabilities" ? formatWinRateInput(trimmed) : trimmed;
+        if (!value) return alert("勝率は0〜100%で入力してください。");
+        if (masters[spec.masterKey].includes(value)) return alert("同じ名前はすでに登録されています。");
+        masters[spec.masterKey].unshift(value);
+      }
+      saveMasters();
+      setDraftValue(spec.key, spec.masterKey === "stabilities" ? formatWinRateInput(trimmed) : trimmed);
+      openComboId = null;
+      comboFilters = {};
+      renderAll();
+    }
+
+    function setDraftValue(key, value) {
+      const parts = key.split(".");
+      if (key === "list.type") { listTypeFilter = value; renderList(); return; }
+      if (key === "type") draft.type = value;
+      else if (key === "stability") draft.stability = normalizeWinRate(value);
+      else if (parts[0] === "enemy" && parts[1] === "char") draft.enemy.chars[Number(parts[2])] = value;
+      else if (key === "enemy.pet") draft.enemy.pet = value;
+      else if (parts[0] === "own" && parts[1] === "char") {
+        draft.own.chars[Number(parts[2])].name = value;
+        draft.skills = draft.skills.map((skill) => skillOptions().includes(skill) ? skill : "");
+      }
+      else if (key === "own.pet") draft.own.pet = value;
+      else if (parts[0] === "own" && parts[1] === "weaponSet") draft.own.chars[Number(parts[2])].weaponSet = value;
+      else if (parts[0] === "own" && parts[1] === "weaponMain") draft.own.chars[Number(parts[2])].weaponMain = value;
+      else if (parts[0] === "own" && parts[1] === "armorSet") draft.own.chars[Number(parts[2])].armorSet = value;
+      else if (parts[0] === "own" && parts[1] === "armorMain") draft.own.chars[Number(parts[2])].armorMain = value;
+      else if (parts[0] === "own" && parts[1] === "ring") draft.own.chars[Number(parts[2])].ring = value;
+      else if (parts[0] === "skill") draft.skills[Number(parts[1])] = value;
+    }
+
+    function saveEntry() {
+      const id = q("#entryId").value || createId();
+      const entry = normalizeEntry({
+        id,
+        type: draft.type,
+        stability: draft.stability,
+        updatedAt: today(),
+        enemy: draft.enemy,
+        own: draft.own,
+        ownFormation: draft.ownFormation,
+        skills: normalizeThree(draft.skills),
+        skillMemo: q("#skillMemo").value.trim(),
+        equipmentMemo: q("#equipmentMemo").value.trim(),
+        memo: q("#memo").value.trim()
+      });
+      const index = entries.findIndex((item) => item.id === id);
+      if (index >= 0) entries[index] = entry;
+      else entries.unshift(entry);
+      saveEntries();
+      renderList();
+      switchTab("list");
+    }
+
+    function renderMasters() {
+      q("#masterGrid").innerHTML = Object.keys(MASTER_LABELS).map((key) => `
+        <section class="master-card master-${key}">
+          <h3>${MASTER_LABELS[key]}</h3>
+          <div class="master-add"><input id="master-input-${key}" placeholder="${MASTER_LABELS[key]}名を追加"><button class="mini-button" type="button" data-master-add="${key}">追加</button></div>
+          <div class="master-list">${masterItems(key)}</div>
+        </section>`).join("");
+      qa("button[data-master-add]").forEach((button) => button.addEventListener("click", () => addMaster(button.dataset.masterAdd)));
+      qa("button[data-master-edit]").forEach((button) => button.addEventListener("click", () => editMaster(button.dataset.masterEdit, Number(button.dataset.index))));
+      qa("button[data-master-delete]").forEach((button) => button.addEventListener("click", () => deleteMaster(button.dataset.masterDelete, Number(button.dataset.index))));
+    }
+
+    function masterItems(key) {
+      return masters[key].map((item, index) => {
+        const name = key === "characters" ? item.name : item;
+        const sub = "";
+        return `<div class="master-item"><span class="master-name">${escapeHtml(name)}${sub}</span><button class="mini-button edit" type="button" data-master-edit="${key}" data-index="${index}">編集</button><button class="mini-button danger" type="button" data-master-delete="${key}" data-index="${index}">削除</button></div>`;
+      }).join("");
+    }
+
+    function addMaster(key) {
+      const input = q(`#master-input-${key}`);
+      let name = input.value.trim();
+      if (!name) return alert("空欄は登録できません。");
+      if (key === "stabilities") {
+        name = formatWinRateInput(name);
+        if (!name) return alert("勝率は0〜100%で入力してください。");
+      }
+      if (key === "characters") {
+        if (masters.characters.some((char) => char.name === name)) return alert("同じ名前はすでに登録されています。");
+        masters.characters.unshift({ name });
+      } else {
+        if (masters[key].includes(name)) return alert("同じ名前はすでに登録されています。");
+        masters[key].unshift(name);
+      }
+      saveMasters();
+      renderAll();
+    }
+
+    function editMaster(key, index) {
+      if (key === "characters") {
+        const current = masters.characters[index];
+        const name = prompt("キャラ名を編集", current.name);
+        if (name === null) return;
+        let trimmed = name.trim();
+        if (!trimmed) return alert("空欄にはできません。");
+        if (key === "stabilities") {
+          trimmed = formatWinRateInput(trimmed);
+          if (!trimmed) return alert("勝率は0〜100%で入力してください。");
+        }
+        if (trimmed !== current.name && masters.characters.some((char) => char.name === trimmed)) return alert("同じ名前はすでに登録されています。");
+        masters.characters[index] = { name: trimmed };
+      } else {
+        const oldName = masters[key][index];
+        const name = prompt(`${MASTER_LABELS[key]}名を編集`, oldName);
+        if (name === null) return;
+        const trimmed = name.trim();
+        if (!trimmed) return alert("空欄にはできません。");
+        if (trimmed !== oldName && masters[key].includes(trimmed)) return alert("同じ名前はすでに登録されています。");
+        masters[key][index] = trimmed;
+      }
+      saveMasters();
+      renderAll();
+    }
+
+    function deleteMaster(key, index) {
+      const name = key === "characters" ? masters.characters[index].name : masters[key][index];
+      if (!confirm(`${name} を削除しますか？既存カードに入っている名前はそのまま残ります。`)) return;
+      masters[key].splice(index, 1);
+      saveMasters();
+      renderAll();
+    }
+
+    function emptyDraft() {
+      return normalizeEntry({ id: "", type: "mixed", stability: "80%", updatedAt: today(), enemy: { chars: ["", "", ""], pet: "" }, own: { chars: ["", "", ""], pet: "" }, ownFormation: "basic", skills: ["", "", ""], skillMemo: "", equipmentMemo: "", memo: "" });
+    }
+
+    function getFormation(id) { return FORMATIONS.find((formation) => formation.id === id) || FORMATIONS[0]; }
+    function formationName(id) { return getFormation(id).name; }
+    function charNames() { return masters.characters.map((char) => char.name); }
+    function normalizeCharacter(item) { return typeof item === "string" ? { name: item } : { name: item && item.name || "" }; }
+    function uniqueCharacters(values) { const seen = new Set(); return values.map(normalizeCharacter).filter((char) => char.name && !seen.has(char.name) && seen.add(char.name)); }
+    function typeOptions() { return masters.types.map((label) => ({ value: defaultTypeValue(label), label })); }
+    function defaultTypeValue(label) { return (TYPE_OPTIONS.find((item) => item.label === label) || {}).value || label; }
+    function normalizeTypeValue(value) {
+      if (TYPE_LABELS[value]) return value;
+      const found = TYPE_OPTIONS.find((item) => item.label === value);
+      return found ? found.value : (value || "mixed");
+    }
+    function normalizeWinRate(value) {
+      if (typeof value === "string" && /^\d{1,3}%$/.test(value.trim())) {
+        const number = Math.max(0, Math.min(100, Number(value.trim().replace("%", ""))));
+        return `${number}%`;
+      }
+      if (value === "安定") return "90%";
+      if (value === "やや不安" || value === "不安定") return "60%";
+      if (value === "事故あり" || value === "冒険") return "30%";
+      return "80%";
+    }
+    function formatWinRateInput(value) {
+      const text = String(value || "").trim().replace("％", "%");
+      const match = text.match(/^(\d{1,3})%?$/);
+      if (!match) return "";
+      const number = Number(match[1]);
+      if (number < 0 || number > 100) return "";
+      return `${number}%`;
+    }
+    function typeLabel(value) { return TYPE_LABELS[value] || value || "混合"; }
+    function typeClass(value) { return TYPE_LABELS[value] ? value : "mixed"; }
+    function mergeDefaultMasters(current) {
+      const merged = cloneData(current);
+      Object.keys(DEFAULT_MASTERS).forEach((key) => {
+        if (key === "characters") merged[key] = uniqueCharacters([...(merged[key] || []), ...DEFAULT_MASTERS[key]]);
+        else if (key === "stabilities") merged[key] = unique([...(merged[key] || []).map(normalizeWinRate), ...DEFAULT_MASTERS[key]]);
+        else merged[key] = unique([...(merged[key] || []), ...DEFAULT_MASTERS[key]]);
+      });
+      return merged;
+    }
+    function saveEntries() { localStorage.setItem(ENTRY_STORAGE_KEY, JSON.stringify(entries)); }
+    function saveMasters() { localStorage.setItem(MASTER_STORAGE_KEY, JSON.stringify(masters)); }
+    function normalizeThree(values) { const source = Array.isArray(values) ? values : []; return [source[0] || "", source[1] || "", source[2] || ""]; }
+    function normalizeSkillLabel(value) { return String(value || "").replace(/上スキル/g, "上").replace(/下スキル/g, "下"); }
+    function unique(values) { return [...new Set(values.map((value) => String(value || "").trim()).filter(Boolean))]; }
+    function labelForValue(options, value) { return (options.find((item) => item.value === value) || {}).label || value || ""; }
+    function today() { return new Date().toISOString().slice(0, 10); }
+    function createId() { return `entry-${Date.now()}-${Math.random().toString(16).slice(2)}`; }
+    function cloneData(data) { return JSON.parse(JSON.stringify(data)); }
+    function normalize(value) { return String(value || "").toLowerCase().replace(/\s+/g, ""); }
+    function safeId(value) { return String(value).replace(/[^a-zA-Z0-9_-]/g, "-"); }
+    function cssEscape(value) { return String(value).replace(/\\/g, "\\\\").replace(/"/g, '\\"'); }
+    function stabilityClass(value) {
+      const rate = Number(String(value || "").replace("%", ""));
+      if (rate >= 80) return "stable";
+      if (rate >= 50) return "unstable";
+      return "risky";
+    }
+    function escapeHtml(value) {
+      return String(value || "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#039;");
+    }
+  </script>
+</body>
+</html>
